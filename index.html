@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids Food & Health Adventures</title>
+  <style>
+    :root{
+      --ink:#27405a;
+      --muted:#62748a;
+      --card:#ffffffee;
+      --line:#d9e6f4;
+      --shadow:0 18px 44px rgba(41,72,120,.14);
+      --radius:26px;
+      --pink:#ff6f96;
+      --pink2:#ff95b3;
+      --blue:#5b8cff;
+      --blue2:#7bb7ff;
+      --green:#4dbb74;
+      --green2:#78d49a;
+      --gold:#ffcf62;
+      --lav:#a986ff;
+      --lav2:#c4b0ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      min-height:100vh;
+      background:
+        radial-gradient(1000px 580px at 0% 0%, #ffe4ef 0%, transparent 58%),
+        radial-gradient(900px 600px at 100% 10%, #e3f2ff 0%, transparent 55%),
+        linear-gradient(180deg,#fff8fb 0%, #f3f8ff 48%, #eef9f2 100%);
+      padding:18px 12px 40px;
+    }
+    .wrap{max-width:1040px;margin:0 auto;position:relative}
+    .floaty{
+      position:absolute; opacity:.25; pointer-events:none; font-size:38px;
+      animation: bob 7s ease-in-out infinite;
+    }
+    .f1{left:-4px;top:28px}
+    .f2{right:8px;top:120px;animation-delay:1.2s}
+    .f3{left:16%;top:420px;animation-delay:2s}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+    .hero{
+      text-align:center;
+      padding:10px 10px 18px;
+    }
+    .hero h1{
+      margin:8px 0 6px;
+      font-size:40px;
+      letter-spacing:.2px;
+      text-shadow:0 2px 0 rgba(255,255,255,.75);
+    }
+    .sub{
+      max-width:780px;
+      margin:0 auto;
+      color:var(--muted);
+      font-size:17px;
+      line-height:1.5;
+    }
+    .pill-row{
+      display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      background:#ffffffbd;border:1px solid #fff;border-radius:999px;
+      padding:10px 14px;font-weight:700;color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.06);
+    }
+
+    .shell{
+      background:rgba(255,255,255,.34);
+      border:1px solid rgba(255,255,255,.65);
+      border-radius:30px;
+      padding:12px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .tabs{
+      display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+      margin-bottom:14px;
+    }
+    .tab{
+      border:0;cursor:pointer;padding:12px 16px;border-radius:999px;
+      font-size:15px;font-weight:800;color:var(--ink);
+      background:#ffffffc7; box-shadow:0 8px 18px rgba(0,0,0,.06);
+    }
+    .tab.active{color:#fff;background:linear-gradient(135deg,var(--blue2),var(--blue))}
+    .panel{
+      display:none;
+      background:var(--card);border:1px solid rgba(255,255,255,.8);
+      border-radius:28px;padding:22px 20px;box-shadow:var(--shadow);
+    }
+    .panel.active{display:block}
+    .grid{
+      display:grid;gap:16px;grid-template-columns:1.15fr .85fr;
+    }
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:rgba(255,255,255,.84);
+      border:1px solid var(--line); border-radius:22px; padding:16px;
+      box-shadow:0 10px 24px rgba(0,0,0,.06);
+    }
+    .card h2,.card h3,.card h4{margin:0 0 8px}
+    .eyebrow{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.2px;text-transform:uppercase}
+    .big{
+      font-size:30px;line-height:1.2;margin:4px 0 8px;font-weight:900;
+    }
+    .soft{
+      color:var(--muted);line-height:1.5;
+    }
+    .mission{
+      border-radius:22px;
+      padding:18px;
+      background:linear-gradient(180deg,#fff, #fff7fb);
+      border:2px solid #ffd2e0;
+    }
+    .mission.green{
+      background:linear-gradient(180deg,#fff, #f4fff7);
+      border-color:#cdeed8;
+    }
+    .mission.blue{
+      background:linear-gradient(180deg,#fff, #f4f9ff);
+      border-color:#d5e8ff;
+    }
+    .challenge-title{
+      font-size:28px;font-weight:900;margin:6px 0 8px;
+    }
+    .fact{
+      margin-top:10px;padding:12px 14px;border-radius:16px;
+      background:#f7fbff;border:1px solid #dfefff;font-style:italic;
+    }
+    .steps{
+      margin:10px 0 0;padding-left:18px;line-height:1.6;
+    }
+    .steps li{margin:6px 0}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    button{
+      border:0; cursor:pointer; font:inherit; font-weight:900;
+      padding:12px 16px; border-radius:18px;
+      color:#fff; box-shadow:0 12px 22px rgba(0,0,0,.10);
+    }
+    .btn-pink{background:linear-gradient(135deg,var(--pink2),var(--pink))}
+    .btn-green{background:linear-gradient(135deg,var(--green2),var(--green))}
+    .btn-blue{background:linear-gradient(135deg,var(--blue2),var(--blue))}
+    .btn-lav{background:linear-gradient(135deg,var(--lav2),var(--lav))}
+    .btn-soft{
+      color:var(--ink);
+      background:#ffffff;
+      border:1px solid var(--line);
+      box-shadow:0 10px 20px rgba(0,0,0,.05);
+    }
+    .meter{
+      display:flex;align-items:center;gap:10px;margin-top:10px;
+      padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);
+    }
+    .bar{height:12px;flex:1;background:#edf3fb;border-radius:999px;overflow:hidden}
+    .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink2),var(--pink))}
+    .fill.green{background:linear-gradient(90deg,var(--green2),var(--green))}
+    .fill.blue{background:linear-gradient(90deg,var(--blue2),var(--blue))}
+    .mini{
+      font-size:13px;color:var(--muted)
+    }
+    .reward{
+      display:none;margin-top:14px;padding:14px 16px;border-radius:18px;
+      background:linear-gradient(180deg,#fffce6,#fff7c8);border:1px solid #ffe28d;
+    }
+    .info-list{
+      display:grid;gap:12px;grid-template-columns:1fr 1fr;
+    }
+    @media(max-width:680px){.info-list{grid-template-columns:1fr}}
+    .info-chip{
+      padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line);
+    }
+    .recipebox{
+      background:#edf9ef;border:1px solid #d5efd7;border-radius:18px;padding:14px 16px;margin-top:14px;
+    }
+    .quest{
+      background:#eef6ff;border:1px solid #d8e8ff;border-radius:18px;padding:14px 16px;margin-top:14px;
+    }
+    .note{
+      background:#fff;border:1px dashed #c9d9ed;border-radius:16px;padding:12px 14px;margin-top:12px;
+    }
+    .badge-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px;
+    }
+    .badge{
+      text-align:center;padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line);
+    }
+    .badge .emoji{font-size:28px;margin-bottom:6px}
+    .section-title{font-size:24px;font-weight:900;margin:0 0 10px}
+    .tiplist{margin:8px 0 0;padding-left:18px;line-height:1.6}
+    .print-tip{margin-top:12px;color:var(--muted);font-size:13px}
+    .footer{
+      text-align:center;color:var(--muted);font-size:13px;margin-top:14px
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="floaty f1">🍓</div>
+    <div class="floaty f2">🌟</div>
+    <div class="floaty f3">🥕</div>
+
+    <div class="hero">
+      <h1>🍎 Kids Food & Health Adventures 🌿</h1>
+      <p class="sub">A brighter, more playful standalone page that combines your food challenge and health challenge into one kid-friendly experience with better structure, more variety, and a more polished UI.</p>
+      <div class="pill-row">
+        <div class="pill">🎯 Daily missions</div>
+        <div class="pill">🍽️ Parent-friendly tips</div>
+        <div class="pill">⭐ Rewards & progress</div>
+        <div class="pill">🧠 Less generic, more fun</div>
+      </div>
+    </div>
+
+    <div class="shell">
+      <div class="tabs">
+        <button class="tab active" data-tab="food">Daily Food Adventure</button>
+        <button class="tab" data-tab="hero">Health Hero Challenge</button>
+        <button class="tab" data-tab="club">Explorer Club</button>
+      </div>
+
+      <section class="panel active" id="tab-food">
+        <div class="grid">
+          <div>
+            <div class="mission">
+              <div class="eyebrow">Today’s mission</div>
+              <div class="challenge-title" id="dailyFood">Loading…</div>
+              <div class="fact" id="foodFact">Fun fact loading…</div>
+
+              <div class="recipebox">
+                <h3>👩‍🍳 Parent Recipe Tip</h3>
+                <div id="recipeText" class="soft"></div>
+                <div class="btn-row">
+                  <button class="btn-green" onclick="printRecipe()">Print Recipe</button>
+                  <button class="btn-soft" onclick="newLookOnly()">Refresh the look</button>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn-pink" id="completeBtn" onclick="completeChallenge()">I Tried It! 🎉</button>
+              </div>
+
+              <div class="reward" id="rewardSection">
+                <h3>🏆 Your reward</h3>
+                <div id="kidReward"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="eyebrow">Today</div>
+              <h3 style="margin-top:4px">📅 Date</h3>
+              <div id="todayDate" class="soft"></div>
+            </div>
+
+            <div class="card">
+              <h3>🍉 Food Explorer Progress</h3>
+              <div class="meter">
+                <div style="font-weight:900">Tried</div>
+                <div class="bar"><div class="fill" id="foodFill"></div></div>
+                <div id="foodCount" style="font-weight:900;min-width:56px;text-align:right">0</div>
+              </div>
+              <div class="mini">Tracks how many food missions have been completed on this device.</div>
+            </div>
+
+            <div class="card">
+              <h3>🌈 Bonus Food Quest Ideas</h3>
+              <div class="info-list">
+                <div class="info-chip"><strong>Color Quest</strong><br><span class="soft">Can you eat 3 colors today?</span></div>
+                <div class="info-chip"><strong>Crunch Test</strong><br><span class="soft">Which food is crunchy, chewy, or soft?</span></div>
+                <div class="info-chip"><strong>Tiny Taste</strong><br><span class="soft">Try one tiny bite before saying no.</span></div>
+                <div class="info-chip"><strong>Food Scientist</strong><br><span class="soft">Notice temperature, smell, shape, and sound.</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>💡 Parent Notes</h3>
+              <ul class="tiplist">
+                <li>Use “taste,” “lick,” “smell,” or “touch” as wins too.</li>
+                <li>A tiny try still counts as progress.</li>
+                <li>Keep the tone playful, not pressured.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="tab-hero">
+        <div class="grid">
+          <div>
+            <div class="mission green">
+              <div class="eyebrow">Today’s challenge</div>
+              <div class="challenge-title">🌿 Health Hero Challenge</div>
+
+              <div class="quest">
+                <h3>🍎 Scavenger Hunt</h3>
+                <p id="scavengerText_v2" class="soft">Loading challenge…</p>
+              </div>
+
+              <div class="quest">
+                <h3>🔎 Research Quest</h3>
+                <p id="researchText_v2" class="soft">Loading question…</p>
+                <div class="note">
+                  <strong>How to research:</strong>
+                  Ask a grown-up and use a safe search engine to look up the answer together.
+                </div>
+                <div class="btn-row">
+                  <button id="researchBtn_v2" class="btn-blue" onclick="completeResearch_v2()">I Found the Answer!</button>
+                </div>
+              </div>
+
+              <div class="reward" id="rewardSection_v2">
+                <h3>🎁 Reward</h3>
+                <div id="rewardText_v2"></div>
+              </div>
+
+              <div class="card" id="parentPrompt_v2" style="display:none;margin-top:14px">
+                <h3>👨‍👩‍👧 Teach-Back Moment</h3>
+                <p class="soft">Tell a parent or helper one new thing you learned today. Teaching it back helps your brain remember it.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="eyebrow">Today</div>
+              <h3 style="margin-top:4px">📅 Date</h3>
+              <div id="currentDate_v2" class="soft"></div>
+            </div>
+
+            <div class="card">
+              <h3>🛡️ Hero Progress</h3>
+              <div class="meter">
+                <div style="font-weight:900">Done</div>
+                <div class="bar"><div class="fill green" id="heroFill"></div></div>
+                <div id="heroCount" style="font-weight:900;min-width:56px;text-align:right">0</div>
+              </div>
+              <div class="mini">Tracks completed research missions on this device.</div>
+            </div>
+
+            <div class="card">
+              <h3>🧠 What makes this better</h3>
+              <ul class="tiplist">
+                <li>Two-step learning: find + explain</li>
+                <li>More polished visual hierarchy</li>
+                <li>Kid-facing challenge with adult support built in</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>🥗 Healthy Detective Clues</h3>
+              <div class="info-list">
+                <div class="info-chip"><strong>Fiber</strong><br><span class="soft">Helps your tummy and keeps you full.</span></div>
+                <div class="info-chip"><strong>Protein</strong><br><span class="soft">Helps build muscles and keeps energy steady.</span></div>
+                <div class="info-chip"><strong>Added Sugar</strong><br><span class="soft">Too much can make energy feel jumpy.</span></div>
+                <div class="info-chip"><strong>Colors</strong><br><span class="soft">Different colors often help different body parts.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="tab-club">
+        <div class="grid">
+          <div>
+            <div class="mission blue">
+              <div class="eyebrow">Explorer club</div>
+              <div class="challenge-title">🌟 Bonus Challenges</div>
+              <p class="soft">These aren’t daily locks. They’re extra ideas to make the page feel bigger, richer, and more playful.</p>
+
+              <div class="badge-grid">
+                <div class="badge"><div class="emoji">🍓</div><strong>Berry Buddy</strong><div class="mini">Try a berry food this week.</div></div>
+                <div class="badge"><div class="emoji">🥕</div><strong>Crunch Captain</strong><div class="mini">Taste one crunchy veggie.</div></div>
+                <div class="badge"><div class="emoji">🥛</div><strong>Label Reader</strong><div class="mini">Find protein or sugar on a label.</div></div>
+                <div class="badge"><div class="emoji">🌈</div><strong>Rainbow Scout</strong><div class="mini">Eat or spot four food colors.</div></div>
+                <div class="badge"><div class="emoji">🧠</div><strong>Teach Back</strong><div class="mini">Teach a grown-up one food fact.</div></div>
+                <div class="badge"><div class="emoji">🍽️</div><strong>Tiny Taster</strong><div class="mini">Try one teeny taste.</div></div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn-lav" onclick="showClubPrompt()">Give Me a Bonus Prompt</button>
+              </div>
+
+              <div class="reward" id="clubPromptBox" style="display:none;background:linear-gradient(180deg,#f8f3ff,#efe6ff);border-color:#dccdfc">
+                <h3>✨ Bonus Prompt</h3>
+                <div id="clubPromptText"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3>🎨 Sensory-Friendly Ways to Participate</h3>
+              <ul class="tiplist">
+                <li>Look at the food</li>
+                <li>Smell the food</li>
+                <li>Touch the food with a spoon or finger</li>
+                <li>Lick, nibble, or take one tiny bite</li>
+                <li>Draw it if tasting feels hard today</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>🧰 Built-In Variety</h3>
+              <p class="soft">This version adds more missions, better reward rotation, bonus prompts, progress bars, and extra side content so the page feels more like a real kid activity hub and less like a simple widget.</p>
+            </div>
+
+            <div class="card">
+              <h3>🖨️ Print-Friendly</h3>
+              <p class="soft">The mission and recipe sections are still easy to print for home use or to keep in a binder.</p>
+              <div class="print-tip">Tip: use your browser’s Print command.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">Standalone combined HTML made from your original food and health challenge text, with added content and upgraded UI/UX.</div>
+  </div>
+
+  <script>
+    function $(id){ return document.getElementById(id); }
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+        btn.classList.add('active');
+        $('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Shared helpers
+    function countCompleted(obj){
+      return Object.values(obj || {}).filter(x => x && x.completed).length;
+    }
+    function setBar(fillEl, labelEl, value, maxDisplay){
+      var pct = Math.min(100, maxDisplay ? (value/maxDisplay)*100 : 0);
+      fillEl.style.width = pct + '%';
+      labelEl.textContent = value;
+    }
+
+    // =========================================================
+    // FOOD ADVENTURE
+    // =========================================================
+    const foods = [
+      {name:"Rainbow Veggie Bites", fact:"Red peppers have more vitamin C than many people expect!", recipe:"1. Cut bell peppers into fun shapes\n2. Serve with hummus or ranch\n3. Let kids pick the color order", reward:"🖍️ <strong>Color Challenge:</strong> Draw the colors you tried today."},
+      {name:"Broccoli Trees", fact:"Broccoli belongs to the same family as cabbage and kale.", recipe:"1. Toss broccoli with olive oil\n2. Roast at 400°F for 18–20 mins\n3. Sprinkle parmesan if you like", reward:"🌳 <strong>Fun Quest:</strong> Count how many tiny tree tops are on your plate."},
+      {name:"Zucchini Boats", fact:"Zucchini is botanically a fruit, even though we cook it like a veggie.", recipe:"1. Halve zucchinis\n2. Scoop the center\n3. Add sauce and cheese\n4. Bake at 375°F for 25 mins", reward:"🚤 <strong>Game:</strong> Pretend your boat is sailing to Snack Island."},
+      {name:"Banana Sushi", fact:"Bananas are berries, but strawberries are not.", recipe:"1. Spread nut butter on a tortilla\n2. Roll around a banana\n3. Slice into rounds", reward:"😄 <strong>Joke Time:</strong> Why did the banana go to the doctor? <i>It wasn’t peeling well!</i>"},
+      {name:"Apple Nachos", fact:"Apples float because they contain a lot of air pockets.", recipe:"1. Slice apples thinly\n2. Drizzle with peanut butter or yogurt\n3. Sprinkle granola", reward:"🍎 <strong>Balance Quest:</strong> Balance an apple on your head for 5 seconds."},
+      {name:"Fruit Kabobs", fact:"Strawberries are one of the few fruits with seeds on the outside.", recipe:"1. Skewer melon, grapes, berries, or banana\n2. Dip in yogurt if wanted", reward:"🎯 <strong>Mini Game:</strong> Name each fruit color before you eat it."},
+      {name:"Egg Clouds", fact:"When egg whites cook, the proteins change shape and turn firm.", recipe:"1. Whisk eggs gently\n2. Cook in a pan or bake as mini egg cups\n3. Add cheese if desired", reward:"☁️ <strong>Sky Spot:</strong> Find a cloud that looks like food."},
+      {name:"Chicken Dippers", fact:"Chicken is a protein food that can help you feel full longer.", recipe:"1. Coat strips in crushed cereal or breadcrumbs\n2. Bake at 375°F for 15 mins\n3. Serve with dip", reward:"🦖 <strong>Pretend Play:</strong> Take 3 dinosaur steps to the table."},
+      {name:"Oatmeal Paint Toast", fact:"Oats contain fiber that helps support a happy tummy.", recipe:"1. Mix yogurt or cream cheese with a little color from fruit puree\n2. Spread on toast like paint\n3. Make stripes or shapes", reward:"🎨 <strong>Art Time:</strong> Make a smiley face with your food."},
+      {name:"Pita Pizza", fact:"Pizza can be a balanced meal when you add protein and veggies.", recipe:"1. Spread sauce on pita\n2. Add cheese and toppings\n3. Broil or bake a few minutes", reward:"🍕 <strong>Chef Challenge:</strong> Invent a silly pizza name."},
+      {name:"Crunchy Cucumber Coins", fact:"Cucumbers are mostly water, which helps with hydration.", recipe:"1. Slice cucumbers into coins\n2. Sprinkle lightly with salt or ranch seasoning\n3. Serve chilled", reward:"🪙 <strong>Sorting Game:</strong> Make stacks of 3 cucumber coins."},
+      {name:"Peanut Butter Banana Dots", fact:"Pairing fruit with protein can help energy last longer.", recipe:"1. Slice banana\n2. Add a tiny bit of peanut or seed butter on top\n3. Sprinkle oats if wanted", reward:"⭐ <strong>Power Move:</strong> Make a banana tower before eating it."},
+      {name:"Cheesy Corn Cups", fact:"Corn is a grain, even though many people think of it like a veggie.", recipe:"1. Warm corn\n2. Stir in a little butter and cheese\n3. Serve in a small cup", reward:"🌽 <strong>Counting Game:</strong> Count 10 kernels before your first bite."},
+      {name:"Turkey Roll-Ups", fact:"Turkey is a protein food that can be easy to hold and dip.", recipe:"1. Roll turkey slices with cheese or cucumber inside\n2. Slice into pinwheels", reward:"🎉 <strong>Party Plate:</strong> Arrange your roll-ups in a circle."},
+      {name:"Smoothie Sips", fact:"Smoothies can be a gentle way to explore fruit textures and colors.", recipe:"1. Blend milk or yogurt with banana and berries\n2. Pour into a small cup\n3. Start with tiny sips", reward:"🥤 <strong>Flavor Detective:</strong> Can you name two flavors you notice?"},
+      {name:"Carrot Coin Trail", fact:"Carrots used to come in purple, white, and yellow colors too.", recipe:"1. Slice cooked or raw carrots into coins\n2. Serve with dip", reward:"🥕 <strong>Trail Time:</strong> Make a little trail of carrot coins on your plate."}
+    ];
+
+    const rewardCategories = [
+      {type:"JOKE", pool:[
+        "Why did the tomato turn red? <i>It saw the salad dressing!</i>",
+        "What do you call cheese that isn’t yours? <i>Nacho cheese!</i>",
+        "Why did the cookie go to the doctor? <i>It felt crummy!</i>"
+      ]},
+      {type:"FACT", pool:[
+        "A pineapple is really a cluster of many berries growing together.",
+        "Carrots once came in purple, not just orange.",
+        "Honey can last a very long time when stored well."
+      ]},
+      {type:"ACTIVITY", pool:[
+        "Do 5 jumping jacks like popcorn popping!",
+        "Pretend you’re a blender making a smoothie!",
+        "Walk like a crab for 10 seconds!"
+      ]}
+    ];
+
+    const foodDate = new Date().toDateString();
+    $('todayDate').textContent = foodDate;
+    let progress = JSON.parse(localStorage.getItem('foodProgress_enhanced')) || {};
+    let usedRewards = JSON.parse(localStorage.getItem('usedRewards_enhanced')) || {};
+
+    function getDailyFood(){
+      if(progress[foodDate]) return progress[foodDate];
+
+      const usedFoods = Object.values(progress).map(item => item.name);
+      const available = foods.filter(food => !usedFoods.includes(food.name));
+      const selected = (available.length ? available : foods)[Math.floor(Math.random() * (available.length ? available.length : foods.length))];
+
+      const availableCategories = rewardCategories.filter(cat => !usedRewards[foodDate] || !usedRewards[foodDate].includes(cat.type));
+      const rewardCategory = (availableCategories.length ? availableCategories : rewardCategories)[Math.floor(Math.random() * (availableCategories.length ? availableCategories.length : rewardCategories.length))];
+      const reward = rewardCategory.pool[Math.floor(Math.random() * rewardCategory.pool.length)];
+
+      const finalItem = {...selected, reward:`⭐ <strong>${rewardCategory.type}:</strong> ${reward}`};
+      progress[foodDate] = finalItem;
+      usedRewards[foodDate] = [...(usedRewards[foodDate] || []), rewardCategory.type];
+
+      localStorage.setItem('foodProgress_enhanced', JSON.stringify(progress));
+      localStorage.setItem('usedRewards_enhanced', JSON.stringify(usedRewards));
+      return finalItem;
+    }
+
+    const currentFood = getDailyFood();
+    $('dailyFood').textContent = currentFood.name;
+    $('foodFact').textContent = '"' + currentFood.fact + '"';
+    $('recipeText').innerHTML = currentFood.recipe.replace(/\n/g, '<br>');
+    $('kidReward').innerHTML = currentFood.reward;
+
+    function updateFoodStats(){
+      const completed = countCompleted(progress);
+      setBar($('foodFill'), $('foodCount'), completed, 20);
+    }
+    updateFoodStats();
+
+    if(progress[foodDate] && progress[foodDate].completed){
+      $('completeBtn').textContent = '✅ Completed!';
+      $('completeBtn').style.background = 'linear-gradient(135deg,#7ad79b,#42b66b)';
+      $('rewardSection').style.display = 'block';
+    }
+
+    function completeChallenge(){
+      progress[foodDate].completed = true;
+      localStorage.setItem('foodProgress_enhanced', JSON.stringify(progress));
+      $('completeBtn').textContent = '✅ Completed!';
+      $('completeBtn').style.background = 'linear-gradient(135deg,#7ad79b,#42b66b)';
+      $('rewardSection').style.display = 'block';
+      updateFoodStats();
+      $('rewardSection').scrollIntoView({behavior:'smooth'});
+    }
+
+    function printRecipe(){
+      const win = window.open('', '_blank');
+      win.document.write('<h1>' + currentFood.name + '</h1>');
+      win.document.write('<p>' + currentFood.recipe.replace(/\n/g, '<br>') + '</p>');
+      win.document.write('<p><i>' + currentFood.fact + '</i></p>');
+      win.document.close();
+      win.print();
+    }
+
+    function newLookOnly(){
+      alert('The daily food stays the same for the day, but you can use the tabs and bonus prompts to explore more.');
+    }
+
+    // =========================================================
+    // HEALTH HERO
+    // =========================================================
+    const challenges_v2 = [
+      {scavenger:"Find a whole apple and apple juice. Compare their colors and textures.", research:"Why is eating whole fruit often better than just juice?", reward:"FUN FACT: Whole apples have fiber, which helps your tummy and can help you feel full."},
+      {scavenger:"Find raw almonds and a candy bar. Talk about which one keeps energy steady longer.", research:"Why are nuts often a steadier snack than candy?", reward:"CRAFT: Draw a superhero nut and a sleepy candy bar."},
+      {scavenger:"Find a yogurt with added sugar and one without. Compare the labels.", research:"How much added sugar should kids have in a day?", reward:"RIDDLE: What’s sweet but hides in ketchup sometimes? ➜ Added sugar!"},
+      {scavenger:"Find 3 differently colored veggies. List their names and colors.", research:"What can different veggie colors do for your body?", reward:"CRAFT: Make a rainbow veggie collage with drawings."},
+      {scavenger:"Find a cereal box. Look at the sugars and fiber.", research:"What is the difference between total sugar and added sugar?", reward:"FUN FACT: Some cereals look healthy but still have lots of sugar."},
+      {scavenger:"Find milk, cheese, or yogurt. Notice how they are alike and different.", research:"Why is protein helpful at breakfast?", reward:"CHALLENGE: Build a pretend breakfast plate with your finger on the table."},
+      {scavenger:"Find a bread package. See if it says whole grain or whole wheat.", research:"Why do whole grains help your body?", reward:"FUN FACT: Whole grains keep more parts of the grain than refined grains."},
+      {scavenger:"Find a sports drink and a water bottle. Compare them.", research:"Why is water usually the best drink for most kids?", reward:"GAME: Take 5 superhero sips of water."},
+      {scavenger:"Find a fruit snack and a real fruit.", research:"What is the difference between fruit snacks and fruit?", reward:"CRAFT: Draw a real fruit with a cape."},
+      {scavenger:"Find two snack labels. Look for protein, fiber, and sugar.", research:"What clues can help you find a more filling snack?", reward:"BADGE: You earned the Snack Detective title."}
+    ];
+
+    const heroDate = new Date().toDateString();
+    $('currentDate_v2').textContent = heroDate;
+    let progress_v2 = JSON.parse(localStorage.getItem('healthHeroProgress_enhanced')) || {};
+
+    function getDailyChallenge_v2(){
+      if(progress_v2[heroDate]) return progress_v2[heroDate];
+      const usedChallenges = Object.values(progress_v2).map(item => item.scavenger);
+      const available = challenges_v2.filter(challenge => !usedChallenges.includes(challenge.scavenger));
+      const selected = (available.length ? available : challenges_v2)[Math.floor(Math.random() * (available.length ? available.length : challenges_v2.length))];
+      progress_v2[heroDate] = {...selected, completed:false};
+      localStorage.setItem('healthHeroProgress_enhanced', JSON.stringify(progress_v2));
+      return selected;
+    }
+
+    const currentChallenge_v2 = getDailyChallenge_v2();
+    $('scavengerText_v2').textContent = currentChallenge_v2.scavenger;
+    $('researchText_v2').textContent = currentChallenge_v2.research;
+    $('rewardText_v2').innerHTML = currentChallenge_v2.reward;
+
+    function updateHeroStats(){
+      const completed = countCompleted(progress_v2);
+      setBar($('heroFill'), $('heroCount'), completed, 20);
+    }
+    updateHeroStats();
+
+    if(progress_v2[heroDate] && progress_v2[heroDate].completed){
+      $('researchBtn_v2').textContent = '✅ Completed!';
+      $('researchBtn_v2').style.background = 'linear-gradient(135deg,#7ad79b,#42b66b)';
+      $('rewardSection_v2').style.display = 'block';
+      $('parentPrompt_v2').style.display = 'block';
+    }
+
+    window.completeResearch_v2 = function(){
+      progress_v2[heroDate].completed = true;
+      localStorage.setItem('healthHeroProgress_enhanced', JSON.stringify(progress_v2));
+      $('researchBtn_v2').textContent = '✅ Completed!';
+      $('researchBtn_v2').style.background = 'linear-gradient(135deg,#7ad79b,#42b66b)';
+      $('rewardSection_v2').style.display = 'block';
+      $('parentPrompt_v2').style.display = 'block';
+      updateHeroStats();
+      $('rewardSection_v2').scrollIntoView({behavior:'smooth'});
+    };
+
+    // =========================================================
+    // CLUB PROMPTS
+    // =========================================================
+    const clubPrompts = [
+      "Can you find one food that is red, one that is green, and one that is white?",
+      "Be a texture detective: name one crunchy food, one smooth food, and one squishy food.",
+      "Ask a grown-up to help you compare two labels for sugar or protein.",
+      "Make a silly menu with three healthy foods and funny restaurant names.",
+      "Draw your favorite snack as a superhero and give it a power."
+    ];
+    function showClubPrompt(){
+      const pick = clubPrompts[Math.floor(Math.random() * clubPrompts.length)];
+      $('clubPromptText').textContent = pick;
+      $('clubPromptBox').style.display = 'block';
+      $('clubPromptBox').scrollIntoView({behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
